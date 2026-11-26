@@ -24,7 +24,8 @@ for f in "$TOP"/src/*.h; do
 done
 cat > "$A/docs/source/ReadMe,fff" <<EOT
 AddrSpace $VERSION's source (c and h). It is built by build/build.sh in
-the riscos-addrspace repository, with GCCSDK's GCC 10.2 and UnixLib 5.0.3.3.
+the riscos-addrspace repository, with GCCSDK's GCC 10.2 and UnixLib 5.0.3.12
+(riscos-crossdev 1.14).
 EOT
 # RISC OS names ignore case: two files that differ only in case would
 # overwrite each other when unzipped

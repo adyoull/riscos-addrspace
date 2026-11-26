@@ -36,11 +36,11 @@ so it doesn't change what it shows.
 ## Building
 
 Cross-compiled with GCCSDK's GCC 10.2 (`arm-riscos-gnueabihf`) and UnixLib
-5.0.3.3, most easily in [riscos-crossdev](https://github.com/adyoull/riscos-crossdev)'s
+5.0.3.12, most easily in [riscos-crossdev](https://github.com/adyoull/riscos-crossdev)'s
 container image (the version `.riscos-deps` names):
 
 ```
-docker run --rm -v "$PWD":/src ghcr.io/adyoull/riscos-crossdev:1.8.1 \
+docker run --rm -v "$PWD":/src ghcr.io/adyoull/riscos-crossdev:1.14 \
   sh -c 'sh build/build.sh && sh build/package.sh && sh tests/host/run.sh'
 ```
 
@@ -53,7 +53,7 @@ docker run --rm -v "$PWD":/src ghcr.io/adyoull/riscos-crossdev:1.8.1 \
 - or set `GCCSDK_ENV`, `CROSS` and `ELF2AIF`.
 
 `build.sh` checks that every large stack frame is probed, that the program was
-linked with UnixLib 5.0.3.3, and that it has no heap dynamic area. Where
+linked with UnixLib 5.0.3.11 or later, and that it has no heap dynamic area. Where
 riscos-crossdev is installed, it also runs its `checks/check-all.sh`.
 
 GitHub builds every push in that image (`.github/workflows/riscos-build.yml`).

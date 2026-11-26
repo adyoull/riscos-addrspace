@@ -4,10 +4,10 @@
 #                      crash addresses with addr2line; don't ship it)
 #   $OUT/!RunImage,ff8 stripped, as AIF
 # Checks: every big stack frame is probed, the program was linked with
-# UnixLib 5.0.3.3, it has no heap dynamic area (no __dynamic_da_name: it
+# UnixLib 5.0.3.11 or later, it has no heap dynamic area (no __dynamic_da_name: it
 # mustn't add to what it measures), and no build path or unwanted name is
 # left in the shipped image.
-# Needs the GCCSDK GCC 10.2 toolchain with UnixLib 5.0.3.3: riscos-crossdev's
+# Needs the GCCSDK GCC 10.2 toolchain with UnixLib 5.0.3.12: riscos-crossdev 1.14's
 # (its container image, or RISCOS_TOOLCHAIN), or one in ~/gccsdk/env (README.md, Building).
 set -e
 . "$(dirname "$0")/env.sh"
